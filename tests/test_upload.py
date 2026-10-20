@@ -152,7 +152,6 @@ with patch.object(lingtu_upload, "request_json", return_value={"code": 0, "data"
             for package, source in (
                 ("content-create", "lingtu_content_task.py"),
                 ("content-create", "lingtu_video_understand.py"),
-                ("tiktok-carousel", "lingtu_content_task.py"),
                 ("xhs-remake", "lingtu_content_task.py"),
                 ("video-understand", "lingtu_video_understand.py"),
                 ("video-remake", "lingtu_video_remake.py"),

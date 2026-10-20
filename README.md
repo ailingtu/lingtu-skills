@@ -20,7 +20,6 @@
 | [`video-understand`](packages/video-understand/) | 视频理解与内容分析：将本地视频或 TikTok/抖音/小红书/视频号/YouTube/Instagram 链接解析为自然语言的复刻提示词，可用于二创、打标、参考结构生成和视频拆解。 | 0.9.5 | 2026-10-15 20:29:45 | 许强强 |
 | [`video-remake`](packages/video-remake/) | 爆款复刻：源视频转写、15秒内语义切片、Wan3.0逐段重绘确认和合成；发行包独立运行。参考结构与商品改编生成属于 `packages/content-create`。 | 0.2.7 | 2026-10-15 20:29:45 | 许强强 |
 | [`video-publish`](packages/video-publish/) | TikTok Shop / TikTok 普通视频批量发布、CSV 排期生成、达人/商品查询和 dry-run 校验。 | 0.4.2 | 2026-10-15 20:29:45 | 许强强 |
-| [`tiktok-carousel`](packages/tiktok-carousel/) | TikTok 爆款带货图文创作 By 灵途 AI：围绕商品真实卖点策划逐页方案，确认后生成图片与发布文案。 | 0.1.6 | 2026-10-15 20:29:45 | 郑丹 |
 | [`xhs-remake`](packages/xhs-remake/) | 参考一篇小红书图文的内容结构和视觉方式，用自有素材重新创作非挂车种草图文、标题、正文与标签。 | 0.1.6 | 2026-10-15 20:29:45 | jasonxu591-cmd |
 | [`video-download`](packages/video-download/) | 根据 TikTok、抖音、视频号和小红书公开链接获取播放与互动数据，并下载无水印视频。 | 0.1.1 | 2026-09-22 18:55:34 | 许强强 |
 | [`skillhub-publish`](packages/skillhub-publish/) | 把 AI Skill 发布到灵途 SkillHub 或腾讯 WorkBuddy（skillhub.cn）。 | 0.1.0 | 2026-09-22 15:29:08 | jasonxu591-cmd |
