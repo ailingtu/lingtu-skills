@@ -12,10 +12,6 @@ homepage: https://ailingtu.com/openapi
 
 # 灵途 OpenAPI 开发助手
 
-## Installation and upgrades
-
-Follow https://ailingtu.com/install/skills.md. Do not install or upgrade this Skill from GitHub.
-
 ## Purpose
 
 Help developers understand and integrate the LINGTU AI OpenAPI. This Skill reads public documentation, writes or reviews integration code, and diagnoses sanitized request/response failures. It does not call protected business endpoints.
