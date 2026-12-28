@@ -164,11 +164,8 @@ def list_creator_accounts(
         auth_source = AUTH_SOURCE_MAP.get(platform)
         if auth_source:
             params["authSource"] = auth_source
-    if selection_region:
-        params["selectionRegion"] = selection_region
-    if has_photo_permission is not None:
-        # 后端期望 true/false 小写；Python urlencode(True) 会变成 "True"
-        params["hasPhotoPermission"] = "true" if has_photo_permission else "false"
+    # selectionRegion / hasPhotoPermission are not exposed by the public
+    # /openapi/creatorAccount/pageList contract; filter locally where needed.
 
     items = []
     while True:
@@ -182,20 +179,30 @@ def list_creator_accounts(
         if total_pages is None and (len(page) < page_size or len(items) >= int(data.get("total", len(items) + 1))):
             break
         params["pageNumber"] += 1
+    if has_photo_permission is not None:
+        from .config import PHOTO_SHOPPABLE_PERMISSION
+
+        def can_publish_photo(item: dict[str, Any]) -> bool:
+            permissions = {p.upper() for p in extract_permissions(item)}
+            return (
+                is_tiktok_shop_auth_source(str(item.get("authSource") or ""))
+                and PHOTO_SHOPPABLE_PERMISSION.upper() in permissions
+            )
+
+        items = [item for item in items if can_publish_photo(item) is bool(has_photo_permission)]
     result["data"]["list"] = items
     return result
 
 
 def _creator_summary(item: dict[str, Any], fallback_username: str = "") -> dict[str, Any]:
     """从 pageList item 抽取发布所需字段（含 authSource / permissions）。"""
-    # id: 创作者账号表主键（整数），商品 listByShop/listByShowcase 的 query id 必须用它
-    # creatorId: 业务侧创作者 gid（字符串），发布 create_post 用它
-    account_id = item.get("id")
+    # 公开 /openapi 使用 creatorId 标识达人；旧 /v1 字段仅作兼容读取。
+    account_id = item.get("creatorId")
     if account_id is None or account_id == "":
-        account_id = item.get("accountId") or item.get("creatorAccountId") or ""
+        account_id = item.get("id") or item.get("accountId") or item.get("creatorAccountId") or ""
     return {
         "id": str(account_id) if account_id != "" and account_id is not None else "",
-        "creatorId": item.get("creatorId") or "",
+        "creatorId": str(account_id) if account_id != "" and account_id is not None else "",
         "username": item.get("username") or fallback_username,
         "authSource": item.get("authSource") or item.get("auth_source") or "",
         "permissions": extract_permissions(item),
@@ -473,8 +480,7 @@ def list_shop_products(
 ) -> dict[str, Any]:
     """搜索店铺商品。"""
     params: dict[str, Any] = {
-        "id": creator_id,
-        "origin": origin,
+        "creatorId": creator_id,
         "pageSize": page_size,
     }
     if page_token:
@@ -492,8 +498,8 @@ def list_showcase_products(
 ) -> dict[str, Any]:
     """搜索橱窗商品。"""
     params: dict[str, Any] = {
-        "id": creator_id,
-        "origin": "TIKTOK",
+        "creatorId": creator_id,
+        "origin": "SHOWCASE",
         "pageSize": page_size,
     }
     if page_token:
@@ -504,7 +510,7 @@ def list_showcase_products(
 
 def list_posts(post_id: str) -> list[dict[str, Any]]:
     """Read exact publishing task status, without inferring success from creation."""
-    result = _request_json("GET", "/v1/creator/post/pageList", query_params={
+    result = _request_json("GET", "/openapi/creatorPost/pageList", query_params={
         "pageSize": 200, "pageNumber": 1, "postId": post_id,
     })
     return (result.get("data") or {}).get("list") or []
@@ -513,15 +519,15 @@ def list_posts(post_id: str) -> list[dict[str, Any]]:
 def find_product_title(username: str, product_id: str, source: str = "SHOP") -> str:
     """Match exact product ID across pages; never search the ID as a title keyword."""
     info = resolve_creator_id(username, platform="tiktok_shop")
-    if not info or not info.get("id"):
-        raise SystemExit(f"达人 {username} 未授权或缺少账号 id")
+    if not info or not info.get("creatorId"):
+        raise SystemExit(f"达人 {username} 未授权或缺少 creatorId")
     token = None
     seen = set()
     while True:
         if source.upper() == "SHOWCASE":
-            result = list_showcase_products(info["id"], page_token=token)
+            result = list_showcase_products(info["creatorId"], page_token=token)
         else:
-            result = list_shop_products(info["id"], page_token=token)
+            result = list_shop_products(info["creatorId"], page_token=token)
         data = result.get("data") or {}
         for product in data.get("products") or []:
             if str(product.get("id")) == product_id:

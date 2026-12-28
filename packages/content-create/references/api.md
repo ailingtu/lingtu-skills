@@ -9,7 +9,7 @@ Use this file as the source of truth for Lingtu AI media creation endpoints. Kee
 - Shared key config: reads `LINGTU_API_KEY` from the environment.
 - Creation model: create a schedule, receive a schedule id and optional task ids, poll until completion.
 - The script sends a caller-generated 8-character `taskId` by default. In schedule mode, query task lists with `scheduleId`; if the create response returns `taskIds`, use them as an additional precise match.
-- Reference images must be remote CDN URLs. Local files must first go through the presign upload flow (`POST /v1/file/presign` → `PUT` to `uploadUrl` → `POST /v1/file/confirm`); use the returned `data.url` as the reference. Base64 / `data:` URLs are no longer accepted by the create API. Image generation uses `params.inputReferences` as an array; video generation uses `params.inputReference` for one reference or `params.inputReferences` for multiple references.
+- Reference images must be remote CDN URLs. Local files must first go through the presign upload flow (`POST /openapi/file/presign` → `PUT` to `uploadUrl` → `POST /openapi/file/confirm`); use the returned `data.url` as the reference. Base64 / `data:` URLs are no longer accepted by the create API. Image generation uses `params.inputReferences` as an array; video generation uses `params.inputReference` for one reference or `params.inputReferences` for multiple references.
 - `wan3.0-video` also accepts reference videos and reference voiceovers. Send their Lingtu file ids as integer arrays in `params.videoFileIds` and `params.audioFileIds`. Local video/audio files use the same presign flow; use the returned `data.fileId`.
 - Intended media types: image and video now; music or other content types may use the same pattern later.
 - Video duration defaults (user-specified duration always wins):
@@ -51,10 +51,10 @@ Upload a local file to obtain a remote CDN URL before creating an image/video ta
 
 The upload has three steps. File bytes are sent straight to object storage, so they never pass through the API gateway:
 
-1. `POST /v1/file/presign`
+1. `POST /openapi/file/presign`
 
 - Method: `POST`
-- Path: `/v1/file/presign`
+- Path: `/openapi/file/presign`
 - Auth: `x-api-key: <key>`
 - Body: `application/json` with `fileName`, `contentType`, `size` and `hash`
 - `hash` is the Java-compatible content hash: `sha256(hex(raw_bytes).encode("utf-8"))`
@@ -75,7 +75,7 @@ The upload has three steps. File bytes are sent straight to object storage, so t
 ```
 
 2. `PUT` the raw file bytes to `data.uploadUrl` with the same `Content-Type`. Do not send `x-api-key` to object storage. Skip PUT and confirm when `data.isNew` is `false`: the same content was uploaded before and the stored file is reused.
-3. `POST /v1/file/confirm` with `x-api-key` and body `{"fileId": <data.fileId>}`. It marks the file as usable; an unconfirmed file cannot be used by the create API.
+3. `POST /openapi/file/confirm` with `x-api-key` and body `{"fileId": <data.fileId>}`. It marks the file as usable; an unconfirmed file cannot be used by the create API.
 
 - Use `data.url` as the reference image URL when calling schedule/task create.
 - Use `data.fileId` for `params.videoFileIds` / `params.audioFileIds`.

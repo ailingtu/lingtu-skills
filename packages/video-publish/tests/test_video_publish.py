@@ -477,26 +477,27 @@ class MediaTypeInferenceTests(unittest.TestCase):
 
 
 class PhotoPermissionTests(unittest.TestCase):
-    def test_list_creator_accounts_sends_has_photo_permission(self) -> None:
+    def test_list_creator_accounts_filters_photo_permission_locally(self) -> None:
         captured: dict = {}
 
         def fake_request(method, path, query_params=None, **kwargs):
             captured["method"] = method
             captured["path"] = path
             captured["query"] = query_params or {}
-            return {"code": 0, "data": {"list": []}}
+            return {"code": 0, "data": {"list": [
+                {"username": "photo", "authSource": "TIKTOK_SHOP_CREATOR", "permissions": [PHOTO_SHOPPABLE_PERMISSION]},
+                {"username": "video", "authSource": "TIKTOK_SHOP_CREATOR", "permissions": ["VIDEO_SHOPPABLE_PERMISSION"]},
+            ]}}
 
         with mock.patch.object(api_module, "_request_json", side_effect=fake_request):
-            api_module.list_creator_accounts(platform="tiktok_shop", has_photo_permission=True)
-            api_module.list_creator_accounts(platform="tiktok_shop")
+            photo = api_module.list_creator_accounts(platform="tiktok_shop", has_photo_permission=True)
+            all_creators = api_module.list_creator_accounts(platform="tiktok_shop")
 
-        # 最后一次调用未传 hasPhotoPermission
+        self.assertEqual([item["username"] for item in photo["data"]["list"]], ["photo"])
+        self.assertEqual(len(all_creators["data"]["list"]), 2)
         self.assertNotIn("hasPhotoPermission", captured["query"])
-
-        with mock.patch.object(api_module, "_request_json", side_effect=fake_request):
-            api_module.list_creator_accounts(has_photo_permission=True)
-        self.assertEqual(captured["query"].get("hasPhotoPermission"), "true")
         self.assertEqual(captured["method"], "GET")
+        self.assertEqual(captured["path"], "/openapi/creatorAccount/pageList")
 
     def test_is_tiktok_shop_auth_source(self) -> None:
         self.assertTrue(is_tiktok_shop_auth_source("TIKTOK_SHOP"))

@@ -1,6 +1,6 @@
 # 网页发布能力在 Skill 中的使用
 
-所有路径统一 `/v1`，只用 x-api-key。迁移依据 app.ailingtu 的请求类型及发布参数构造；前端代码未修改，也未迁移前端登录令牌、会员弹窗或短信校验。服务端权限与额度仍由接口判定。不宣称未联调的路径已在服务端开放。
+发布主链路使用公开 `/openapi` 接口（如 `/openapi/creatorPost/create`、`/openapi/file/presign`），只用 x-api-key。未公开到 OpenAPI 的辅助能力（统计、云草稿、AI 排期等）仍暂用 `/v1`，服务端标注 2027 年 2 月初前可用。迁移依据 app.ailingtu 的请求类型及发布参数构造；前端代码未修改，也未迁移前端登录令牌、会员弹窗或短信校验。服务端权限与额度仍由接口判定。
 
 ## 发布场景
 
@@ -12,7 +12,7 @@
 | tiktok_business | video | 高级版，商用配乐与两个音量、地域、互动、品牌声明、AI标识、封面 |
 | tiktok_business | photo | 高级版不带货图文，隐私、评论、品牌声明、选曲或自动配乐、地域 |
 
-先 creators 查询当前平台的授权账号。普通与高级版账号不按国家筛选；图文仅 Shop 查询需要 hasPhotoPermission。高级版图文仅 JPG/JPEG/WEBP，每张≤10MB、1～15张，不沿用Shop图片格式名单。
+先 creators 查询当前平台的授权账号。普通与高级版账号不按国家筛选；图文仅 Shop 查询按本地权限筛选 PHOTO_SHOPPABLE_PERMISSION_PRODUCT。高级版图文仅 JPG/JPEG/WEBP，每张≤10MB、1～15张，不沿用Shop图片格式名单。
 
 ## 选曲与试听
 

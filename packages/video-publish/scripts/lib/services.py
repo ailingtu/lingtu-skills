@@ -1,4 +1,4 @@
-"""Migrated frontend endpoints; all use /v1 and the shared x-api-key client."""
+"""Public OpenAPI endpoints plus legacy helpers using the shared x-api-key client."""
 from __future__ import annotations
 
 import json
@@ -10,26 +10,26 @@ from . import api
 
 # method, path, required fields. No arbitrary URL forwarding or admin fallback.
 OPERATIONS = {
-    'music-search': ('GET', '/v1/creator/tiktokshop/searchMusic', ('id', 'keyword', 'pageSize')),
-    'music-trending': ('GET', '/v1/creator/tiktokBusiness/trendingMusic', ('id',)),
-    'music-favorites': ('GET', '/v1/creator/tiktokshop/music/favorites', ()),
-    'music-favorite': ('POST', '/v1/creator/tiktokshop/music/favorite', ('musicId',)),
-    'music-unfavorite': ('POST', '/v1/creator/tiktokshop/music/unfavorite', ('musicId',)),
-    'location-search': ('GET', '/v1/creator/tiktokBusiness/searchLocation', ('id', 'searchQuery')),
-    'publish-config': ('GET', '/v1/creatorAccount/tiktok/publishConfig', ('id',)),
+    'music-search': ('GET', '/openapi/tiktokshop/creatorAccount/music/search', ('creatorId', 'keyword', 'pageSize')),
+    'music-trending': ('GET', '/openapi/tiktok/creatorAccount/music/trending', ('creatorId',)),
+    'music-favorites': ('GET', '/openapi/tiktokshop/music/favorites', ()),
+    'music-favorite': ('POST', '/openapi/tiktokshop/music/favorite', ('musicId',)),
+    'music-unfavorite': ('POST', '/openapi/tiktokshop/music/unfavorite', ('musicId',)),
+    'location-search': ('GET', '/openapi/tiktok/creatorAccount/location/search', ('creatorId', 'searchQuery')),
+    'publish-config': ('GET', '/openapi/tiktok/creatorAccount/publishConfig', ('creatorId',)),
     'quota': ('GET', '/v1/creator/post/monthlyAccountQuota', ()),
-    'account-sync': ('POST', '/v1/creatorAccount/sync', ('id',)),
+    'account-sync': ('POST', '/openapi/creatorAccount/sync', ('creatorId',)),
     'managers': ('GET', '/v1/businessManager/pageList', ('pageNumber', 'pageSize')),
-    'showcase-add': ('POST', '/v1/creator/tiktokshop/product/addToShowcase', ('id', 'addType')),
-    'posts-list': ('GET', '/v1/creator/post/pageList', ('pageNumber', 'pageSize')),
-    'posts-detail': ('GET', '/v1/creator/post/detail', ('postId',)),
+    'showcase-add': ('POST', '/openapi/tiktokshop/creatorAccount/product/addToShowcase', ('creatorId', 'addType')),
+    'posts-list': ('GET', '/openapi/creatorPost/pageList', ('pageNumber', 'pageSize')),
+    'posts-detail': ('GET', '/openapi/creatorPost/detail', ('postId',)),
     'posts-stats': ('GET', '/v1/creator/post/stats', ()),
     'posts-daily': ('GET', '/v1/creator/post/stats/dailyAccount', ()),
-    'posts-cancel': ('POST', '/v1/creator/post/cancel', ('postId',)),
+    'posts-cancel': ('POST', '/openapi/creatorPost/cancel', ('postId',)),
     'posts-delete': ('POST', '/v1/creator/post/delete', ('postId',)),
-    'posts-submit': ('POST', '/v1/creator/post/submit', ('postId',)),
-    'posts-sync': ('POST', '/v1/creator/post/sync', ('postId',)),
-    'posts-update': ('POST', '/v1/creator/post/update', ('postId', 'title', 'scheduledAt', 'scheduledTz')),
+    'posts-submit': ('POST', '/openapi/creatorPost/submit', ('postId',)),
+    'posts-sync': ('POST', '/openapi/creatorPost/sync', ('postId',)),
+    'posts-update': ('POST', '/openapi/creatorPost/update', ('postId', 'title', 'scheduledAt', 'scheduledTz')),
     'posts-reschedule': ('POST', '/v1/creator/post/reschedule', ('postIds',)),
     'posts-bind-video': ('POST', '/v1/creator/post/bindVideoId', ('postId', 'videoUrl')),
     'posts-to-library': ('POST', '/v1/creator/post/toLibrary', ('postId', 'shopId')),
@@ -119,13 +119,13 @@ def call_service(operation: str, params: dict):
     return result.get('data')
 
 
-def upload_cover(account_id: str, path: Path) -> dict:
+def upload_cover(creator_id: str, path: Path) -> dict:
     from lingtu_http import auth_headers, build_url, request_bytes, LingtuHttpError, raise_system_exit
     if not path.is_file():
         raise SystemExit(f'封面文件不存在：{path}')
     boundary = 'lingtu-' + uuid.uuid4().hex
     chunks = []
-    for key, value in (('id', account_id), ('returnCoverFileId', 'true')):
+    for key, value in (('creatorId', creator_id), ('returnCoverFileId', 'true')):
         chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode())
     # Avoid header injection through local names.
     name = path.name.replace('"', '_').replace('\r', '_').replace('\n', '_')
@@ -133,7 +133,7 @@ def upload_cover(account_id: str, path: Path) -> dict:
     chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{name}"\r\nContent-Type: {ct}\r\n\r\n'.encode())
     chunks.extend([path.read_bytes(), f'\r\n--{boundary}--\r\n'.encode()])
     try:
-        _, raw = request_bytes('POST', build_url(api.base_url(), '/v1/creator/tiktokshop/uploadPhoto'),
+        _, raw = request_bytes('POST', build_url(api.base_url(), '/openapi/tiktokshop/creatorAccount/photo/upload'),
                                headers=auth_headers(content_type=f'multipart/form-data; boundary={boundary}'),
                                data=b''.join(chunks), timeout=600)
     except LingtuHttpError as exc:
@@ -147,8 +147,8 @@ def upload_cover(account_id: str, path: Path) -> dict:
     return result['data']
 
 
-def get_publish_config(account_id: str) -> dict:
-    result = call_service('publish-config', {'id': account_id})
+def get_publish_config(creator_id: str) -> dict:
+    result = call_service('publish-config', {'creatorId': creator_id})
     if not isinstance(result, dict):
         raise SystemExit('发布配置响应无效')
     return result

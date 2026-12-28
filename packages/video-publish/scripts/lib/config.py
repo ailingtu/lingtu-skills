@@ -7,12 +7,12 @@ from pathlib import Path
 DEFAULT_BASE_URL = "https://api.ailingtu.com"
 DEFAULT_DESKTOP = Path.home() / "Desktop"
 
-FILE_PRESIGN_PATH = "/v1/file/presign"
-FILE_CONFIRM_PATH = "/v1/file/confirm"
-CREATOR_PAGE_LIST_PATH = "/v1/creatorAccount/pageList"
-POST_CREATE_PATH = "/v1/creator/post/create"
-PRODUCT_SHOP_LIST_PATH = "/v1/creator/tiktokshop/product/listByShop"
-PRODUCT_SHOWCASE_LIST_PATH = "/v1/creator/tiktokshop/product/listByShowcase"
+FILE_PRESIGN_PATH = "/openapi/file/presign"
+FILE_CONFIRM_PATH = "/openapi/file/confirm"
+CREATOR_PAGE_LIST_PATH = "/openapi/creatorAccount/pageList"
+POST_CREATE_PATH = "/openapi/creatorPost/create"
+PRODUCT_SHOP_LIST_PATH = "/openapi/tiktokshop/creatorAccount/product/listByShop"
+PRODUCT_SHOWCASE_LIST_PATH = "/openapi/tiktokshop/creatorAccount/product/listByShowcase"
 
 SUPPORTED_PLATFORMS = ("tiktok_shop", "tiktok", "tiktok_business")
 PLATFORM_LABELS = {"tiktok_shop": "TikTok Shop (带货)", "tiktok": "TikTok (养号)", "tiktok_business": "TikTok (高级版)"}

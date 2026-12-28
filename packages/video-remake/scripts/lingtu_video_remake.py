@@ -870,8 +870,8 @@ def command_prepare(args: argparse.Namespace) -> None:
 
 def add_network_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--base-url", default=os.getenv("LINGTU_AI_BASE_URL", "https://api.ailingtu.com"))
-    parser.add_argument("--presign-path", default=os.getenv("LINGTU_FILE_PRESIGN_PATH", "/v1/file/presign"))
-    parser.add_argument("--confirm-path", default=os.getenv("LINGTU_FILE_CONFIRM_PATH", "/v1/file/confirm"))
+    parser.add_argument("--presign-path", default=os.getenv("LINGTU_FILE_PRESIGN_PATH", "/openapi/file/presign"))
+    parser.add_argument("--confirm-path", default=os.getenv("LINGTU_FILE_CONFIRM_PATH", "/openapi/file/confirm"))
     parser.add_argument("--schedule-create-path", default=os.getenv("LINGTU_AI_SCHEDULE_CREATE_PATH", "/v1/ai/schedule/create"))
     parser.add_argument(
         "--task-list-path",

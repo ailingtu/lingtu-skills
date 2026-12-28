@@ -10,7 +10,7 @@ DEFAULT_STORE = Path.home() / ".lingtu" / "social-monitor" / "monitors.json"
 DEFAULT_SNAPSHOTS = Path.home() / ".lingtu" / "social-monitor" / "snapshots"
 DEFAULT_BASE_URL = "https://api.ailingtu.com"
 
-FETCH_POSTS_PATH = "/v1/influencer/fetchPosts"
+FETCH_POSTS_PATH = "/openapi/tiktok/influencer/posts"
 FETCH_MATERIAL_PATH = "/v1/material/tiktok/fetch"
 INS_FETCH_POSTS_PATH = "/v1/influencer/ins/fetchPosts"
 INS_FETCH_MATERIAL_PATH = "/v1/material/ins/fetch"

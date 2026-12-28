@@ -26,7 +26,8 @@ def _shared_scripts_dir() -> Path:
 sys.path.insert(0, str(_shared_scripts_dir()))
 from lingtu_http import LingtuHttpError, request_json
 
-FETCH_PATH = "/v1/material/fetch"
+FETCH_PATH = "/openapi/material/fetch"
+LEGACY_FETCH_PATH = "/v1/material/fetch"
 MEDIA_FIELDS = ("downloadAddr", "playAddr")
 DEFAULT_API_TIMEOUT = 60
 DEFAULT_DOWNLOAD_TIMEOUT = 180
@@ -80,9 +81,10 @@ def fetch_material(
     last_error: LingtuHttpError | None = None
     for attempt in range(retries + 1):
         try:
+            path = FETCH_PATH if "tiktok.com" in (urlparse(page_url).netloc or "") else LEGACY_FETCH_PATH
             data = request_json(
                 "POST",
-                FETCH_PATH,
+                path,
                 body={"videoUrl": page_url},
                 timeout=timeout,
                 expect_envelope=True,

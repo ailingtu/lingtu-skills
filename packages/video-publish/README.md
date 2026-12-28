@@ -28,6 +28,6 @@ python3 scripts/lingtu_video_publish.py status --folder /path/to/batch --refresh
 
 命令：plan、creators、products search、fill、publish、status、gen-csv。新增 music、location、configure、publish-config、quota、posts、draft 和 service。完整操作参见 SKILL.md、references/migrated-workflow.md 和 `--help`。
 
-支持5种网页发布场景，接口统一/v1。云草稿提供网页V1 JSON接口管理，不自动转换本地CSV。非带货视频需要ffprobe读取时长。
+支持5种网页发布场景，核心发布链路使用 `/openapi`；未开放到 OpenAPI 的辅助能力保留 `/v1`。云草稿提供网页V1 JSON接口管理，不自动转换本地CSV。非带货视频需要ffprobe读取时长。
 
 Python 3.9+，CSV 无第三方依赖；旧 XLSX 需要 openpyxl。认证只使用 LINGTU_API_KEY，通过 x-api-key 发送。密钥配置见 https://ailingtu.com/api-keys ，不在聊天或文件中保存真实密钥。

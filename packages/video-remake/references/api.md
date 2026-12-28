@@ -6,11 +6,11 @@
 
 - Base URL：`https://api.ailingtu.com`
 - 认证头：`x-api-key: <LINGTU_API_KEY>`
-- 文件上传：`POST /v1/file/presign` + `POST /v1/file/confirm`
+- 文件上传：`POST /openapi/file/presign` + `POST /openapi/file/confirm`
 - 任务创建：`POST /v1/ai/schedule/create`
 - 按排期查询：`GET /v1/ai/task/listByScheduleId?scheduleId={schedule_id}`
 
-以上路径可分别通过 `LINGTU_AI_BASE_URL`、`LINGTU_FILE_PRESIGN_PATH`、`LINGTU_FILE_CONFIRM_PATH`、`LINGTU_AI_SCHEDULE_CREATE_PATH` 和 `LINGTU_AI_TASK_LIST_PATH` 覆盖。命令行的 `--presign-path` 与 `--confirm-path` 可覆盖上传路径，默认值为 `/v1/file/presign` 与 `/v1/file/confirm`。旧的 `--upload-path` 参数与 `LINGTU_FILE_UPLOAD_PATH` 环境变量已删除，请改用 `--presign-path`。
+以上路径可分别通过 `LINGTU_AI_BASE_URL`、`LINGTU_FILE_PRESIGN_PATH`、`LINGTU_FILE_CONFIRM_PATH`、`LINGTU_AI_SCHEDULE_CREATE_PATH` 和 `LINGTU_AI_TASK_LIST_PATH` 覆盖。命令行的 `--presign-path` 与 `--confirm-path` 可覆盖上传路径，默认值为 `/openapi/file/presign` 与 `/openapi/file/confirm`。旧的 `--upload-path` 参数与 `LINGTU_FILE_UPLOAD_PATH` 环境变量已删除，请改用 `--presign-path`。
 
 ## 文件上传
 
@@ -31,11 +31,11 @@
 }
 ```
 
-`POST /v1/file/presign`，请求体 `{"fileName", "contentType", "size", "hash"}`；`hash` 为 `sha256(hex(原始字节).encode("utf-8"))`。
+`POST /openapi/file/presign`，请求体 `{"fileName", "contentType", "size", "hash"}`；`hash` 为 `sha256(hex(原始字节).encode("utf-8"))`。
 
 第 2 步：`PUT` 原始字节到 `data.uploadUrl`，`Content-Type` 与第 1 步一致，不带 `x-api-key`。`data.isNew` 为 `false` 时说明同内容已上传过，跳过本步与第 3 步。
 
-第 3 步：`POST /v1/file/confirm`，请求体 `{"fileId": <data.fileId>}`。未确认的文件不能用于生成。
+第 3 步：`POST /openapi/file/confirm`，请求体 `{"fileId": <data.fileId>}`。未确认的文件不能用于生成。
 
 `data.fileId` 是文件 ID，`data.url` 是 CDN 地址。视频参考上传的是已经通过 FFmpeg 移除音轨、时长不超过15秒的片段。也可上传图片与音频参考，字段见下文。
 

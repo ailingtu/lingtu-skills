@@ -29,9 +29,15 @@ def command_service(args):
     if getattr(args, 'creator', None):
         platform = 'tiktok_business' if operation in ('music-trending', 'location-search') else getattr(args, 'platform', 'tiktok_shop')
         info = api.resolve_creator_id(args.creator, platform=platform)
-        if not info or not info.get('id'):
-            raise SystemExit('达人未找到或缺少账号主键，请先查询creators')
-        params['id'] = info['id']
+        if not info or not info.get('creatorId'):
+            raise SystemExit('达人未找到或缺少 creatorId，请先查询creators')
+        if operation in {
+            'music-search', 'music-trending', 'location-search', 'publish-config',
+            'account-sync', 'showcase-add',
+        }:
+            params['creatorId'] = info['creatorId']
+        else:
+            params['id'] = info.get('id') or info['creatorId']
     if operation == 'music-favorites' and 'keyword' in params:
         params['title'] = params.pop('keyword')
     validate_operation(operation, params)
@@ -85,7 +91,7 @@ def add_commands(subparsers):
         p.add_argument('--output', help='保存查询结果JSON')
         p.set_defaults(func=command_service)
 
-    p = subparsers.add_parser('service', help='通过固定/v1接口管理账号、发布统计、云草稿或AI排期')
+    p = subparsers.add_parser('service', help='通过固定接口管理账号、发布统计、云草稿或AI排期')
     p.add_argument('operation', choices=tuple(OPERATIONS))
     common(p)
     for group, operations in {

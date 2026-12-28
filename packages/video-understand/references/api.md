@@ -13,7 +13,7 @@ Upload a local video before replicating, when no public URL is available. The up
 Step 1 — presign:
 
 ```http
-POST /v1/file/presign
+POST /openapi/file/presign
 Content-Type: application/json
 x-api-key: <api-key>
 ```
@@ -39,7 +39,7 @@ Response:
 
 Step 2 — `PUT` the raw bytes to `data.uploadUrl` with the same `Content-Type` and no `x-api-key`. Skip PUT and confirm when `data.isNew` is `false`: the same content was uploaded before and the previously stored file is reused.
 
-Step 3 — `POST /v1/file/confirm` with `x-api-key` and body `{"fileId": <data.fileId>}`. It marks the file as usable; without it the file stays unconfirmed and cannot be analysed.
+Step 3 — `POST /openapi/file/confirm` with `x-api-key` and body `{"fileId": <data.fileId>}`. It marks the file as usable; without it the file stays unconfirmed and cannot be analysed.
 
 - `data.fileId` is the file id. Pass it as `businessId` with `businessType: "FILE"` to the replication endpoint.
 - `data.url` is the CDN URL of the stored file.

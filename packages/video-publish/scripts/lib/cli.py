@@ -608,9 +608,9 @@ def _command_publish_locked(args: argparse.Namespace) -> None:
             key = (row["platform"], row["creator_username"].lower())
             if key not in config_cache:
                 info = resolve_creator_batch([row["creator_username"]], platform=row["platform"])[0].get(key[1])
-                if not info or not info.get("id"):
-                    raise SystemExit("达人未授权或缺少账号主键，无法读取发布配置")
-                config_cache[key] = get_publish_config(info["id"])
+                if not info or not info.get("creatorId"):
+                    raise SystemExit("达人未授权或缺少 creatorId，无法读取发布配置")
+                config_cache[key] = get_publish_config(info["creatorId"])
             options = settings_from_config(options, config_cache[key], row["platform"], _row_media_type(row))
             if _row_media_type(row) == "video":
                 path = _resolve_media_path(folder, _row_media_filenames(row)[0])
@@ -795,7 +795,7 @@ def _command_publish_locked(args: argparse.Namespace) -> None:
 
             cover = None
             if row["_options"].get("coverFile"):
-                cover = upload_cover(creator_info["id"], _resolve_media_path(folder, row["_options"]["coverFile"]))
+                cover = upload_cover(creator_info["creatorId"], _resolve_media_path(folder, row["_options"]["coverFile"]))
             if row["_options"].get("publishImmediately"):
                 scheduled_at = int(time.time() * 1000)
                 scheduled_tz = tz_str or None
@@ -1298,11 +1298,10 @@ def command_products_search(args: argparse.Namespace) -> None:
     if not creator_info:
         raise SystemExit(f"未找到创作者账号：{username}")
 
-    # 商品接口 id 为账号表整数主键，不是 creatorId（长字符串）
-    account_id = (creator_info.get("id") or "").strip()
+    account_id = (creator_info.get("creatorId") or "").strip()
     if not account_id:
         raise SystemExit(
-            f"创作者 {username} 缺少账号 id（pageList 的 id 字段），无法查询店铺/橱窗商品"
+            f"创作者 {username} 缺少 creatorId（pageList 的 creatorId 字段），无法查询店铺/橱窗商品"
         )
 
     if source == "shop":

@@ -29,7 +29,7 @@ homepage: https://ailingtu.com/skills/video-publish
 
 ## 网页发布能力迁移
 
-先读 [迁移工作流](references/migrated-workflow.md) 和 [接口合同](references/api.md)。统一 `/v1`，只用 API Key，不使用网页登录令牌。支持5种场景；选曲、封面、地域及平台设置进入同一份发布方案审核。服务端未开放的迁移路径报告404/403，不回退admin。
+先读 [迁移工作流](references/migrated-workflow.md) 和 [接口合同](references/api.md)。核心发布链路使用 `/openapi`，只用 API Key，不使用网页登录令牌。支持5种场景；选曲、封面、地域及平台设置进入同一份发布方案审核。未公开到 OpenAPI 的辅助能力仍调用 `/v1`，服务端返回 404/403 时如实报告，不回退 admin。
 
 ## 默认工作流：素材 → 发布方案 → 确认提交 → 查询结果
 

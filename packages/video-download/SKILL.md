@@ -5,7 +5,7 @@ version: 0.1.1
 auth: lingtu-api-key
 displayName: "TikTok 抖音 视频号 小红书无水印下载和数据获取 By 灵途 AI"
 summary: "下载公开链接里的无水印视频，或保存图文笔记的图片。"
-description: "根据 TikTok、抖音、视频号和小红书的公开链接，默认调用一次 POST /v1/material/fetch 并下载作品：视频保存无水印文件，图文按顺序保存图片，同时记下作者、文案、互动数据和本地路径。用户说只要数据时不保存文件；说填表时用这次结果填入用户指定的表，不重新请求。不用于评论下载、达人账号监控、视频理解或视频发布。同一接口也接受 Instagram 和 YouTube 公开链接。 也用于“更新灵途 Skills”“升级灵途技能”或更新指定灵途技能。"
+description: "根据 TikTok、抖音、视频号和小红书的公开链接，调用公开素材接口（TikTok 走 POST /openapi/material/fetch，其他平台暂走 /v1/material/fetch）并下载作品：视频保存无水印文件，图文按顺序保存图片，同时记下作者、文案、互动数据和本地路径。用户说只要数据时不保存文件；说填表时用这次结果填入用户指定的表，不重新请求。不用于评论下载、达人账号监控、视频理解或视频发布。同一接口也接受 Instagram 和 YouTube 公开链接。 也用于“更新灵途 Skills”“升级灵途技能”或更新指定灵途技能。"
 license: Apache-2.0
 homepage: https://ailingtu.com/skills/video-download
 ---
@@ -42,14 +42,14 @@ homepage: https://ailingtu.com/skills/video-download
 
 默认 API 地址是 `https://api.ailingtu.com`；测试时可通过 `LINGTU_AI_BASE_URL` 覆盖。不要把密钥或下载到的视频提交到仓库。
 
-修改接口路径、请求字段、响应字段或状态处理前，先阅读 `references/api.md`。只调用 `POST /v1/material/fetch`，不要改用各平台单独的素材或评论接口。
+修改接口路径、请求字段、响应字段或状态处理前，先阅读 `references/api.md`。TikTok 调用 `POST /openapi/material/fetch`，非 TikTok 平台暂用 `POST /v1/material/fetch`；不要改用各平台单独的素材或评论接口。
 
 下列命令默认从本 Skill 根目录（即包含 `SKILL.md` 的目录）执行。从仓库根目录运行时，把脚本路径改为 `packages/video-download/scripts/lingtu_video_download.py`。
 
 ## 工作流
 
 1. 从用户输入取得一条公开作品的 http 或 https 链接。主要处理 TikTok、抖音、视频号和小红书；Instagram 与 YouTube 公开链接也可以交给同一接口。
-2. 用户没有说「只要数据」时，直接运行 `download`。只调用一次 `POST /v1/material/fetch`。
+2. 用户没有说「只要数据」时，直接运行 `download`。调用一次素材接口（TikTok 为 `POST /openapi/material/fetch`，其他平台暂用 `POST /v1/material/fetch`）。
 3. 视频（`materialType` 为 `VIDEO`，或返回 `downloadAddr` / `playAddr`）只保存无水印视频，优先 `downloadAddr`。封面留在数据里，不另存成图片。图文（`materialType` 为 `PHOTO`，或返回 `imageList`）按顺序保存图片。两者都没有时仍然返回数据，并说明这次响应里没有可下载文件。
 4. 把作者、文案、播放、点赞、评论、转发、收藏和本地文件路径写入旁边的 JSON。把路径和这些数据交给用户后停止。不要主动填表、总结成长文、发布或监控。
 5. 用户随后提出明确要求时，用这一次的结果处理，不要为同一链接再请求：

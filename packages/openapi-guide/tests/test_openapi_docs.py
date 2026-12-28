@@ -25,14 +25,14 @@ INDEX = {
         {
             "operationId": "createFileUpload",
             "method": "POST",
-            "path": "/v1/file/presign",
+            "path": "/openapi/file/presign",
             "summary": "Create a presigned file upload",
             "tags": ["File Upload"],
         },
         {
             "operationId": "listCreatorAccounts",
             "method": "GET",
-            "path": "/v1/creatorAccount/pageList",
+            "path": "/openapi/creatorAccount/pageList",
             "summary": "List authorized creator accounts",
             "tags": ["Commerce Publishing"],
         },

@@ -9,9 +9,9 @@
 - Operation: `fetchPublicVideoData`
 - Source: <https://ailingtu.com/openapi/operations/fetchPublicVideoData.md>
 
-This Skill calls only this endpoint. Do not switch to `/v1/material/tiktok/fetch`, `/v1/material/ins/fetch`, or the comment endpoints.
+TikTok links use this `/openapi` endpoint. Non-TikTok links still use the legacy `/v1/material/fetch` endpoint because `/openapi/material/fetch` currently supports TikTok only. Do not switch to the old per-platform material endpoints or comment endpoints.
 
-## POST /v1/material/fetch
+## POST /openapi/material/fetch
 
 Fetch public video views, engagement metrics, and any direct media URL included in `data`.
 

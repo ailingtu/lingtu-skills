@@ -21,7 +21,7 @@ Use this repository when a user asks for Lingtu AI OpenAPI developer integration
 - `packages/tk-blacklist`: batch TikTok creator blacklist lookup by uniqueId, including feedback count, latest feedback time, and reason.
 - `packages/social-monitor`: TikTok/Instagram creator or competitor monitoring, account video lists, single-video material metrics, group-level lists, daily subscriptions, and yesterday-vs-today digest reports.
 - `packages/social-comments`: TikTok, Instagram, Douyin, WeChat Channels, and Xiaohongshu single-video comment download and JSON export with pagination.
-- `packages/video-download`: watermark-free download and public metrics for one TikTok, Douyin, WeChat Channels, or Xiaohongshu video through `POST /v1/material/fetch`. The same endpoint also accepts Instagram and YouTube links.
+- `packages/video-download`: watermark-free download and public metrics for one TikTok video through `POST /openapi/material/fetch`, and other platforms through the legacy `/v1/material/fetch` until the public endpoint supports them.
 - `packages/video-understand`: video understanding for local files and TikTok/Douyin/Xiaohongshu/WeChat Channels/YouTube/Instagram URLs — produces a natural-language replication prompt for remixing, tagging, or video breakdown.
 - `packages/video-remake`: viral video remaking (爆款复刻): semantic cuts, muted reference clips, Wan3.0 segment generation, per-segment user approval, and final merge.
 - `packages/video-publish`: batch video publishing to TikTok Shop / TikTok creator accounts, schedule CSV generation, creator/product lookup, dry-run validation, and confirmed publishing.
@@ -57,7 +57,7 @@ Use `packages/social-monitor` for TikTok/Instagram creator links, usernames, 达
 
 Use `packages/social-comments` for “导出视频评论”, “下载评论”, “获取这条 TikTok/Instagram/抖音/视频号/小红书评论”, “抓评论区”, or “评论区反馈”. It only downloads comment data; it does not monitor accounts, download the video file, or query video metrics.
 
-Use `packages/video-download` for 无水印下载 and 图文图片下载 of one public TikTok, Douyin, WeChat Channels, or Xiaohongshu link. Default to downloading the video or images and returning metrics plus local paths. If the user only wants data, skip the files. If the user asks to fill a table, use that saved result. Call only `POST /v1/material/fetch`. Instagram and YouTube public links use the same Skill. Do not use it for comment export, account monitoring, video understanding, or publishing.
+Use `packages/video-download` for 无水印下载 and 图文图片下载 of one public TikTok, Douyin, WeChat Channels, or Xiaohongshu link. Default to downloading the video or images and returning metrics plus local paths. If the user only wants data, skip the files. If the user asks to fill a table, use that saved result. TikTok calls `POST /openapi/material/fetch`; non-TikTok public links currently use `POST /v1/material/fetch`. Instagram and YouTube public links use the same Skill. Do not use it for comment export, account monitoring, video understanding, or publishing.
 
 Use `packages/video-understand` when the user asks to analyze, summarize, tag, break down, or 二创 a single video — local file, uploaded material, or TikTok/Douyin/Xiaohongshu/WeChat Channels/YouTube/Instagram URL — and wants a replication prompt or content readout.
 

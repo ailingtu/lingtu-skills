@@ -125,8 +125,8 @@ class ReferenceParameterTests(unittest.TestCase):
                 self.assertEqual(MODULE.resolve_references([str(source)], args, "test", image=True), ["https://example.test/image.png"])
                 self.assertEqual(MODULE.resolve_references([str(source)], args, "test", image=False), [42])
                 self.assertEqual(upload.call_count, 2)
-                self.assertEqual(upload.call_args.kwargs["presign_path"], "/v1/file/presign")
-                self.assertEqual(upload.call_args.kwargs["confirm_path"], "/v1/file/confirm")
+                self.assertEqual(upload.call_args.kwargs["presign_path"], "/openapi/file/presign")
+                self.assertEqual(upload.call_args.kwargs["confirm_path"], "/openapi/file/confirm")
             with mock.patch.object(MODULE, "presign_upload") as upload:
                 self.assertEqual(MODULE.resolve_references(["42"], args, "test", image=False), [42])
                 self.assertEqual(MODULE.resolve_references(["https://example.test/a.png"], args, "test", image=True), ["https://example.test/a.png"])

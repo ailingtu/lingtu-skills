@@ -175,7 +175,7 @@ interface AlertsCheckOutput {
 
 ## TikTok Fetch Recent Posts
 
-Endpoint: `GET /v1/influencer/fetchPosts`
+Endpoint: `GET /openapi/tiktok/influencer/posts`
 
 Query parameters:
 
