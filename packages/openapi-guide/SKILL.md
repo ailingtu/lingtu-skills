@@ -20,7 +20,7 @@ Using this Skill never requires an API key. A developer's application will need 
 
 ## Plan prerequisite
 
-Reading the public documentation requires no account or API Key. Calling protected APIs requires a LINGTU AI API Key from a company on the **Basic plan or above**: the Free plan has no OpenAPI access (`0 req/min`). Published rate limits are Basic `20 req/min`, Growth `40 req/min`, Pro `80 req/min` and Elite `100 req/min`. Link to <https://ailingtu.com/pricing> for current plan details.
+Reading the public documentation requires no account or API Key. Calling protected APIs requires a LINGTU AI API Key from a company on the **Basic plan or above**: the Free plan has no OpenAPI access (`0 req/min`). Some endpoints require a higher plan; for example, `GET /openapi/creatorAccount/authorizeStatus` is available only to **Business** plan members. Published rate limits are Basic `20 req/min`, Growth `40 req/min`, Pro `80 req/min` and Elite `100 req/min`. Link to <https://ailingtu.com/pricing> for current plan details.
 
 ## Documentation source
 
