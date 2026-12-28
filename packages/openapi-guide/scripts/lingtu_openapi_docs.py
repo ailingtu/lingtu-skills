@@ -13,7 +13,20 @@ from urllib.request import Request, urlopen
 
 
 DEFAULT_DOCS_URL = "https://ailingtu.com"
-USER_AGENT = "lingtu-openapi-guide/0.1"
+USER_AGENT = "lingtu-openapi-guide/0.2"
+WORKFLOW_IDS = (
+    "creator-authorization",
+    "commerce-publishing",
+    "commerce-video",
+    "commerce-photo",
+    "non-commerce-publishing",
+    "comment-management",
+)
+
+
+def localized_base_url(base_url: str, locale: str) -> str:
+    prefix = {"en": "/en", "pt": "/pt"}.get(locale, "")
+    return base_url.rstrip("/") + prefix
 
 
 class DocumentationError(RuntimeError):
@@ -90,6 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
         description="Search and read LINGTU AI's public OpenAPI documentation. No API key is sent."
     )
     parser.add_argument("--base-url", default=DEFAULT_DOCS_URL, help="Public documentation origin")
+    parser.add_argument("--locale", choices=("zh", "en", "pt"), default="zh", help="Documentation locale")
     parser.add_argument("--timeout", type=float, default=15.0, help="Request timeout in seconds")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -105,15 +119,16 @@ def build_parser() -> argparse.ArgumentParser:
     get_parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
 
     workflow_parser = subparsers.add_parser("workflow", help="Read a published workflow")
-    workflow_parser.add_argument("workflow_id", choices=("ai-generation",))
+    workflow_parser.add_argument("workflow_id", choices=WORKFLOW_IDS)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    base_url = localized_base_url(args.base_url, args.locale)
     try:
         if args.command in {"list", "search"}:
-            document = operation_index(args.base_url, timeout=args.timeout)
+            document = operation_index(base_url, timeout=args.timeout)
             query = args.query if args.command == "search" else ""
             return print_operations(document, query=query, tag=args.tag)
 
@@ -121,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
             suffix = "json" if args.format == "json" else "md"
             operation_id = quote(args.operation_id, safe="")
             payload = fetch(
-                args.base_url,
+                base_url,
                 f"/openapi/operations/{operation_id}.{suffix}",
                 timeout=args.timeout,
             )
@@ -133,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         payload = fetch(
-            args.base_url,
+            base_url,
             f"/openapi/workflows/{quote(args.workflow_id, safe='')}.md",
             timeout=args.timeout,
         )

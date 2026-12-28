@@ -2,6 +2,10 @@
 
 Read this reference when a developer asks how to obtain, configure, use, rotate, disable, or delete a LINGTU AI API Key.
 
+## Plan prerequisite
+
+An API Key only provides OpenAPI access for companies on the **Basic plan or above**. The Free plan has `0 req/min` and no OpenAPI access. Published rate limits are Basic `20 req/min`, Growth `40 req/min`, Pro `80 req/min` and Elite `100 req/min`. Share <https://ailingtu.com/pricing> for current plan details.
+
 ## Create a key
 
 1. Open <https://ailingtu.com/api-keys> and log in with a LINGTU AI account.

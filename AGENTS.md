@@ -36,6 +36,7 @@ Use this repository when a user asks for Lingtu AI OpenAPI developer integration
 - Every `packages/*/SKILL.md` must declare `auth: lingtu-api-key` or `auth: none`. Use `python3 scripts/create_package.py ...` for new packages so this contract and the UI metadata are scaffolded consistently.
 - Read the package `references/api.md` before changing endpoint paths, request fields, response fields, or status handling.
 - Prefer the package scripts over ad hoc API calls.
+- When the public OpenAPI contract changes, run `python3 scripts/update_openapi_catalog.py` to refresh `packages/openapi-guide/references/api-catalog.md` and update the `openapi-guide` version.
 
 ## Routing
 

@@ -64,7 +64,11 @@ def fake_urlopen(request, timeout):
         "/openapi/operations/createFileUpload.json": json.dumps(
             {"openapi": "3.1.2", "paths": {}}
         ).encode(),
-        "/openapi/workflows/ai-generation.md": b"# AI generation workflow\n",
+        "/openapi/workflows/commerce-publishing.md": b"# Commerce publishing workflow\n",
+        "/en/openapi/operations/index.json": json.dumps(
+            {**INDEX, "locale": "en-US"}
+        ).encode(),
+        "/en/openapi/operations/createFileUpload.md": b"# Create a presigned file upload (EN)\n",
     }
     return FakeResponse(payloads[path])
 
@@ -98,9 +102,15 @@ class OpenApiDocsTest(unittest.TestCase):
         self.assertIn('"openapi": "3.1.2"', stdout)
 
     def test_reads_workflow(self):
-        code, stdout, _ = self.run_main("workflow", "ai-generation")
+        code, stdout, _ = self.run_main("workflow", "commerce-publishing")
         self.assertEqual(code, 0)
-        self.assertIn("AI generation workflow", stdout)
+        self.assertIn("Commerce publishing workflow", stdout)
+
+    def test_reads_localized_documentation(self):
+        code, stdout, stderr = self.run_main("--locale", "en", "get", "createFileUpload")
+        self.assertEqual(code, 0)
+        self.assertIn("Create a presigned file upload (EN)", stdout)
+        self.assertEqual(stderr, "")
 
 
 if __name__ == "__main__":
