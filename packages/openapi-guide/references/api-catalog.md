@@ -2,7 +2,7 @@
 
 Bundled discovery snapshot for offline use only.
 
-- API version: `1.15.0`
+- API version: `1.16.0`
 - Last updated: `2026-12-01`
 - Operation index: <https://ailingtu.com/en/openapi/operations/index.json>
 - Source project: `www.ailingtu/data/openapi.ts`
@@ -21,7 +21,7 @@ When network access is available, use the current public operation index and foc
 - [Commerce video](https://ailingtu.com/en/openapi/workflows/commerce-video.md)
 - [Commerce photo](https://ailingtu.com/en/openapi/workflows/commerce-photo.md)
 
-## Commerce Publishing (31)
+## Commerce Publishing (32)
 
 | operationId | Method | Path | Purpose |
 |---|---|---|---|
@@ -44,6 +44,7 @@ When network access is available, use the current public operation index and foc
 | `listTikTokShowcaseProducts` | GET | `/openapi/tiktokshop/creatorAccount/product/listByShowcase` | List showcase products |
 | `listTikTokShopSelectionProducts` | GET | `/openapi/tiktokshop/creatorAccount/product/listBySelection` | Search affiliate products |
 | `listOpenCollaborationProducts` | GET | `/openapi/tiktokshop/creatorAccount/product/listOpenCollaborationProducts` | Look up open collaboration products |
+| `searchOpenCollaborationProducts` | POST | `/openapi/tiktokshop/creatorAccount/product/searchOpenCollaborationProducts` | Search open collaboration products |
 | `searchTikTokShopMusic` | GET | `/openapi/tiktokshop/creatorAccount/music/search` | Search TikTok Shop music |
 | `addTikTokShowcaseProducts` | POST | `/openapi/tiktokshop/creatorAccount/product/addToShowcase` | Add showcase products |
 | `removeTikTokShowcaseProducts` | POST | `/openapi/tiktokshop/creatorAccount/product/removeFromShowcase` | Remove showcase products |
