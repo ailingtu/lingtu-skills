@@ -2,7 +2,7 @@
 
 Bundled discovery snapshot for offline use only.
 
-- API version: `1.17.0`
+- API version: `1.18.0`
 - Last updated: `2026-12-01`
 - Operation index: <https://ailingtu.com/en/openapi/operations/index.json>
 - Source project: `www.ailingtu/data/openapi.ts`
@@ -21,7 +21,7 @@ When network access is available, use the current public operation index and foc
 - [Commerce video](https://ailingtu.com/en/openapi/workflows/commerce-video.md)
 - [Commerce photo](https://ailingtu.com/en/openapi/workflows/commerce-photo.md)
 
-## Commerce Publishing (33)
+## Commerce Publishing (36)
 
 | operationId | Method | Path | Purpose |
 |---|---|---|---|
@@ -40,6 +40,8 @@ When network access is available, use the current public operation index and foc
 | `createTikTokShopAuthorizationUrl` | GET | `/openapi/tiktokshop/creatorAccount/authorizeUrl` | Create a TikTok Shop authorization URL |
 | `createTikTokBusinessAuthorizationUrl` | GET | `/openapi/tiktok/creatorAccount/authorizeUrl` | Create a TikTok Business authorization URL |
 | `createYoutubeAuthorizationUrl` | GET | `/openapi/youtube/creatorAccount/authorizeUrl` | Create a YouTube authorization URL |
+| `listYoutubeRegions` | GET | `/openapi/youtube/creatorAccount/regions` | List YouTube content regions |
+| `listYoutubeVideoCategories` | GET | `/openapi/youtube/creatorAccount/videoCategories` | List YouTube video categories |
 | `getCreatorAccountAuthorizeStatus` | GET | `/openapi/creatorAccount/authorizeStatus` | Get creator authorization status |
 | `listCreatorAccounts` | GET | `/openapi/creatorAccount/pageList` | List authorized creators |
 | `listTikTokShowcaseProducts` | GET | `/openapi/tiktokshop/creatorAccount/product/listByShowcase` | List showcase products |
@@ -50,7 +52,7 @@ When network access is available, use the current public operation index and foc
 | `addTikTokShowcaseProducts` | POST | `/openapi/tiktokshop/creatorAccount/product/addToShowcase` | Add showcase products |
 | `removeTikTokShowcaseProducts` | POST | `/openapi/tiktokshop/creatorAccount/product/removeFromShowcase` | Remove showcase products |
 | `moveTikTokShowcaseProductsToTop` | POST | `/openapi/tiktokshop/creatorAccount/product/moveToTopInShowcase` | Move showcase products to top |
-| `createCreatorPost` | POST | `/openapi/creatorPost/create` | Create a publishing task |
+| `createCreatorPost` | POST | `/openapi/creatorPost/create` | Create a TikTok publishing task |
 | `submitCreatorPost` | POST | `/openapi/creatorPost/submit` | Publish a commerce video immediately |
 | `syncCreatorPost` | POST | `/openapi/creatorPost/sync` | Sync a publishing task from the platform |
 | `cancelCreatorPost` | POST | `/openapi/creatorPost/cancel` | Cancel a publishing task |
@@ -58,6 +60,7 @@ When network access is available, use the current public operation index and foc
 | `listCreatorPosts` | GET | `/openapi/creatorPost/pageList` | List publishing records |
 | `searchSellerProducts` | POST | `/openapi/tiktokshop/product/search` | Search shop products |
 | `getSellerProductDetail` | GET | `/openapi/tiktokshop/product/detail` | Get shop product detail |
+| `createYoutubeCreatorPost` | POST | `/openapi/creatorPost/create` | Create a YouTube publishing task |
 
 ## Comment Management (8)
 

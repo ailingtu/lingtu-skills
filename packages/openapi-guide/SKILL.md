@@ -1,7 +1,7 @@
 ---
 name: lingtu-openapi-guide
 slug: lingtu-openapi-guide
-version: 0.4.0
+version: 0.5.0
 auth: none
 displayName: 灵途 OpenAPI 开发助手
 summary: 查询灵途 OpenAPI 文档，生成和审查开发者接入代码。
