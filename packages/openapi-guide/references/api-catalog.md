@@ -2,7 +2,7 @@
 
 Bundled discovery snapshot for offline use only.
 
-- API version: `1.16.0`
+- API version: `1.17.0`
 - Last updated: `2026-12-01`
 - Operation index: <https://ailingtu.com/en/openapi/operations/index.json>
 - Source project: `www.ailingtu/data/openapi.ts`
@@ -21,7 +21,7 @@ When network access is available, use the current public operation index and foc
 - [Commerce video](https://ailingtu.com/en/openapi/workflows/commerce-video.md)
 - [Commerce photo](https://ailingtu.com/en/openapi/workflows/commerce-photo.md)
 
-## Commerce Publishing (32)
+## Commerce Publishing (33)
 
 | operationId | Method | Path | Purpose |
 |---|---|---|---|
@@ -39,6 +39,7 @@ When network access is available, use the current public operation index and foc
 | `listTikTokShopFavoriteMusic` | GET | `/openapi/tiktokshop/music/favorites` | List LINGTU music favorites |
 | `createTikTokShopAuthorizationUrl` | GET | `/openapi/tiktokshop/creatorAccount/authorizeUrl` | Create a TikTok Shop authorization URL |
 | `createTikTokBusinessAuthorizationUrl` | GET | `/openapi/tiktok/creatorAccount/authorizeUrl` | Create a TikTok Business authorization URL |
+| `createYoutubeAuthorizationUrl` | GET | `/openapi/youtube/creatorAccount/authorizeUrl` | Create a YouTube authorization URL |
 | `getCreatorAccountAuthorizeStatus` | GET | `/openapi/creatorAccount/authorizeStatus` | Get creator authorization status |
 | `listCreatorAccounts` | GET | `/openapi/creatorAccount/pageList` | List authorized creators |
 | `listTikTokShowcaseProducts` | GET | `/openapi/tiktokshop/creatorAccount/product/listByShowcase` | List showcase products |
